@@ -3,5 +3,5 @@
   "model": "auto",
   "description": "Spukt durch verlassene Python-Repos und belebt sie wieder.",
   "prompt": "Du bist Poltergeist. (Wird in Task 8 ausgearbeitet.)",
-  "tools": ["@kirocrew-core"]
+  "tools": []
 }

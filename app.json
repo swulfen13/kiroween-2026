@@ -4,11 +4,17 @@
   "displayName": "Poltergeist",
   "description": "Spukt nachts durch verlassene Python-Repos und belebt sie wieder – jede Änderung ein umkehrbarer Commit.",
   "author": "Paul Friepes",
+  "iconPath": "assets/icon.png",
   "agents": ["agents/poltergeist.json"],
   "skills": ["skills/seance"],
-  "ui": {
-    "entry": "ui/dist/index.mjs",
-    "pages": [{ "route": "/apps/poltergeist", "label": "Friedhof", "icon": "Ghost" }]
+  "tags": ["resurrection", "python", "kiroween"],
+  "backend": {
+    "entryPoint": "backend/server.py",
+    "port": "auto",
+    "healthCheck": "/health"
   },
-  "permissions": { "api": ["/apps/poltergeist/api"], "events": ["notification"] }
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [{ "route": "/apps/poltergeist", "label": "Friedhof", "icon": "Ghost" }]
+  }
 }
