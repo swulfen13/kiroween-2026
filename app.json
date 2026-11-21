@@ -42,6 +42,9 @@
     }
   ],
   "permissions": {
-    "cron": true
+    "cron": true,
+    "api": [
+      "/apps/poltergeist/api"
+    ]
   }
 }
