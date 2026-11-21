@@ -1,0 +1,113 @@
+"""Kommandozeile `poltergeist` – das Werkzeug, das der Crew-Agent benutzt."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+
+import typer
+
+from . import guard
+from .journal import Journal
+from .models import Event, RepoRecord
+from .vitality import state, vitality
+from .workspace import SummonError, summon as summon_ws
+
+app = typer.Typer(help="Poltergeist – belebt verlassene Python-Repos wieder.", no_args_is_help=True)
+ATTEMPT_KINDS = {"commit", "rejected", "no_change"}
+
+
+def run_seance(ws: Path):
+    from .seance import seance
+
+    return seance(ws)
+
+
+def home() -> Path:
+    return Path(os.environ.get("POLTERGEIST_HOME", Path.home() / ".poltergeist"))
+
+
+def _now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+@app.callback()
+def _utf8() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
+
+@app.command()
+def summon(url: str) -> None:
+    """Klont eine Kopie des Repos und hält die erste Séance."""
+    h = home()
+    try:
+        slug = summon_ws(url, h)
+    except SummonError as e:
+        typer.echo(f"Fehler: {e}")
+        raise typer.Exit(1)
+    health, ghosts = run_seance(h / "workspaces" / slug)
+    score = vitality(health)
+    rec = RepoRecord(slug, url, _now(), ghosts=ghosts, best_score=score, best_tests_collected=health.tests_collected)
+    rec.timeline += [Event(_now(), "summoned", score, f"{url} beschworen"), Event(_now(), "seance", score, f"{len(ghosts)} Geister gefunden")]
+    Journal(h).save(rec)
+    typer.echo(f"{slug} beschworen – Lebendigkeit {score}/100 ({state(score)}), {len(ghosts)} Geister.")
+
+
+@app.command()
+def seance(slug: str) -> None:
+    """Zeigt den Séance-Bericht (Geister nach Schwere)."""
+    rec = Journal(home()).load(slug)
+    typer.echo(f"# Séance: {slug}\n\nLebendigkeit: {rec.best_score}/100 ({state(rec.best_score)})\n")
+    order = {"haunting": 0, "unbanishable": 1, "banished": 2}
+    for g in sorted(rec.ghosts, key=lambda g: (order[g.status], -g.severity)):
+        typer.echo(f"- [{g.status}] (Schwere {g.severity}) `{g.id}`: {g.title}" + (f"\n  Beweis: {g.evidence[:500]}" if g.evidence else ""))
+
+
+@app.command()
+def attempt(slug: str, message: str = typer.Option(..., "-m", "--message"), ghost: str | None = typer.Option(None, "--ghost")) -> None:
+    """Prüft die aktuelle Änderung: Commit oder Verwerfen entscheidet der Wächter."""
+    r = guard.attempt(slug, message, ghost, home(), seance_fn=run_seance)
+    typer.echo(json.dumps(asdict(r), ensure_ascii=False))
+
+
+@app.command()
+def status(slug: str | None = typer.Argument(None)) -> None:
+    """Listet alle Repos im Friedhof."""
+    recs = Journal(home()).list() if slug is None else [Journal(home()).load(slug)]
+    for r in recs:
+        open_ = sum(g.status == "haunting" for g in r.ghosts)
+        typer.echo(f"{r.slug}\t{r.best_score}/100\t{state(r.best_score)}\t{open_} Geister offen")
+
+
+@app.command("should-stop")
+def should_stop(slug: str, max_attempts: int = typer.Option(25, "--max-attempts")) -> None:
+    """Exit 0 = weiterspuken, Exit 1 = aufhören (Grund wird ausgegeben)."""
+    j = Journal(home())
+    rec = j.load(slug)
+    since = rec.timeline
+    for i in range(len(rec.timeline) - 1, -1, -1):
+        if rec.timeline[i].kind == "stopped":
+            since = rec.timeline[i + 1 :]
+            break
+    attempts = sum(e.kind in ATTEMPT_KINDS for e in since)
+    reason = None
+    if rec.best_score >= 100:
+        reason = "Lebendigkeit 100 – das Repo lebt."
+    elif not any(g.status == "haunting" for g in rec.ghosts):
+        reason = "Keine vertreibbaren Geister mehr."
+    elif attempts >= max_attempts:
+        reason = f"{attempts} Versuche erreicht (Limit {max_attempts})."
+    if reason is None:
+        typer.echo(f"Weiter: {attempts}/{max_attempts} Versuche.")
+        return
+    rec.timeline.append(Event(_now(), "stopped", rec.best_score, reason))
+    j.save(rec)
+    typer.echo(f"Stopp: {reason}")
+    raise typer.Exit(1)
