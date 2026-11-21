@@ -49,3 +49,20 @@ def test_install_failure_reported(tmp_path):
     (tmp_path / "requirements.txt").write_text("dieses-paket-gibt-es-garantiert-nicht==9.9.9\n")
     r = sandbox.install(tmp_path)
     assert r.exit_code != 0
+
+
+
+def test_docker_env_adds_docker_dir_to_path(monkeypatch):
+    # Crew-Prozesse, die vor der Docker-Installation gestartet wurden, kennen Dockers Ordner nicht;
+    # ohne ihn findet docker beim Image-Download sein Anmelde-Hilfsprogramm nicht.
+    import os
+    monkeypatch.setenv("PATH", r"C:\Windows\System32")
+    path = sandbox.docker_env()["PATH"].split(os.pathsep)
+    assert str(sandbox._WIN_DOCKER.parent) in path or os.path.dirname(sandbox.docker_bin()) in path
+
+
+def test_install_leaves_no_undeletable_symlink(tmp_path):
+    (tmp_path / "setup.py").write_text("from setuptools import setup\nsetup(name='mini', version='0.1', py_modules=['mini'])\n")
+    (tmp_path / "mini.py").write_text("X = 1\n")
+    assert sandbox.install(tmp_path).exit_code == 0
+    assert not (tmp_path / ".pg-venv" / "lib64").exists() and not (tmp_path / ".pg-venv" / "lib64").is_symlink()
