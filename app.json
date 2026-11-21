@@ -2,12 +2,22 @@
   "name": "poltergeist",
   "version": "0.1.0",
   "displayName": "Poltergeist",
-  "description": "Spukt nachts durch verlassene Python-Repos und belebt sie wieder – jede Änderung ein umkehrbarer Commit.",
+  "description": "Haunts abandoned Python repos at night and brings them back to life – every change a reversible commit.",
   "author": "Paul Friepes",
   "iconPath": "assets/icon.png",
-  "agents": ["agents/poltergeist.json"],
-  "skills": ["skills/seance"],
-  "tags": ["resurrection", "python", "kiroween"],
+  "agents": [
+    "agents/poltergeist.json"
+  ],
+  "skills": [
+    "skills/seance",
+    "skills/resurrect",
+    "skills/export"
+  ],
+  "tags": [
+    "resurrection",
+    "python",
+    "kiroween"
+  ],
   "backend": {
     "entryPoint": "backend/server.py",
     "port": "auto",
@@ -15,6 +25,23 @@
   },
   "ui": {
     "entry": "dist/index.mjs",
-    "pages": [{ "route": "/apps/poltergeist", "label": "Friedhof", "icon": "Ghost" }]
+    "pages": [
+      {
+        "route": "/apps/poltergeist",
+        "label": "Friedhof",
+        "icon": "Ghost"
+      }
+    ]
+  },
+  "crons": [
+    {
+      "name": "nightly-haunt",
+      "every": 86400,
+      "message": "Resurrect every repo in the graveyard that is not alive yet (use the resurrect skill).",
+      "agent": "poltergeist"
+    }
+  ],
+  "permissions": {
+    "cron": true
   }
 }

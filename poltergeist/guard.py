@@ -79,7 +79,7 @@ def attempt(slug: str, message: str, ghost_id: str | None, home: Path, seance_fn
             g.failures += 1
             if g.failures >= MAX_FAILURES:
                 g.status = "unbanishable"
-    reason = "weniger Tests gesammelt" if health.tests_collected < rec.best_tests_collected else f"Wert {score} < {rec.best_score}"
-    rec.timeline.append(Event(_now(), "rejected", score, f"{message} (verworfen: {reason})"))
+    reason = "fewer tests collected" if health.tests_collected < rec.best_tests_collected else f"score {score} < {rec.best_score}"
+    rec.timeline.append(Event(_now(), "rejected", score, f"{message} (rejected: {reason})"))
     journal.save(rec)
     return AttemptResult("rejected", score, rec.best_score)

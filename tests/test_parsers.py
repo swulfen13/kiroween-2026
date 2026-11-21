@@ -49,7 +49,7 @@ def test_audit_one_ghost_per_package_deduped():
     assert set(by_id) == {"vuln:idna", "vuln:requests", "vuln:urllib3"}
     assert by_id["vuln:requests"].severity == 3
     assert "PYSEC-2018-28" in by_id["vuln:requests"].evidence
-    assert by_id["vuln:requests"].title == "requests 2.19.0: 5 bekannte Sicherheitslücken"
+    assert by_id["vuln:requests"].title == "requests 2.19.0: 5 known vulnerabilities"
 
 
 def test_audit_empty():

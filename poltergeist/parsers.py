@@ -49,7 +49,7 @@ def parse_test_failures(xml: str) -> list[Ghost]:
             cls, name = case.get("classname", ""), case.get("name", "")
             full = f"{cls}.{name}" if cls else name
             evidence = (problem.get("message", "") + "\n" + (problem.text or ""))[-1500:]
-            ghosts.append(Ghost(f"test_fail:{full}", "test_fail", 2, f"{full} schlägt fehl", evidence.strip()))
+            ghosts.append(Ghost(f"test_fail:{full}", "test_fail", 2, f"{full} fails", evidence.strip()))
             if len(ghosts) >= MAX_GHOSTS:
                 return ghosts
     return ghosts
@@ -79,7 +79,7 @@ def parse_audit(text: str) -> list[Ghost]:
         ids = list(dict.fromkeys(v["id"] for v in dep["vulns"]))
         fixes = sorted({f for v in dep["vulns"] for f in v.get("fix_versions", [])})
         evidence = ", ".join(ids) + (f" – behoben in: {', '.join(fixes)}" if fixes else "")
-        ghosts.append(Ghost(f"vuln:{_norm(dep['name'])}", "vuln", 3, f"{dep['name']} {dep['version']}: {len(ids)} bekannte Sicherheitslücken", evidence))
+        ghosts.append(Ghost(f"vuln:{_norm(dep['name'])}", "vuln", 3, f"{dep['name']} {dep['version']}: {len(ids)} known vulnerabilities", evidence))
     return ghosts
 
 
@@ -93,7 +93,7 @@ def parse_vulture(text: str, min_confidence: int = 80) -> list[Ghost]:
         if not m or int(m.group(4)) < min_confidence:
             continue
         loc = f"{_path(m.group(1))}:{m.group(2)}"
-        ghosts.append(Ghost(f"dead_code:{loc}", "dead_code", 1, f"Toter Code: {m.group(3)}", loc))
+        ghosts.append(Ghost(f"dead_code:{loc}", "dead_code", 1, f"Dead code: {m.group(3)}", loc))
         if len(ghosts) >= MAX_GHOSTS:
             break
     return ghosts
@@ -107,5 +107,5 @@ def parse_compileall(text: str) -> list[Ghost]:
     for m in _COMPILE.finditer(text.lstrip("﻿")):
         loc = f"{_path(m.group(1))}:{m.group(2)}"
         code = m.group(3).strip()
-        ghosts.append(Ghost(f"py2_syntax:{loc}", "py2_syntax", 3, f"Syntaxfehler (vermutlich Python 2) in {loc}", f"{code}\n{m.group(4).strip()}"))
+        ghosts.append(Ghost(f"py2_syntax:{loc}", "py2_syntax", 3, f"Syntax error (likely Python 2) in {loc}", f"{code}\n{m.group(4).strip()}"))
     return ghosts[:MAX_GHOSTS]

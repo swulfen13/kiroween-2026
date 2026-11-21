@@ -32,14 +32,14 @@ def test_summon_records_first_seance(env, python_origin):
 def test_summon_bad_url_exit_1(env, tmp_path):
     r = runner.invoke(cli.app, ["summon", (tmp_path / "octo" / "nope.git").as_uri()])
     assert r.exit_code == 1
-    assert "Klonen fehlgeschlagen" in r.output
+    assert "Clone failed" in r.output
 
 
 def test_seance_report_sorted_by_severity(env, python_origin):
     runner.invoke(cli.app, ["summon", python_origin])
     r = runner.invoke(cli.app, ["seance", "octo-oldlib"])
     assert r.exit_code == 0
-    assert "Lebendigkeit: 0/100 (tomb)" in r.output
+    assert "Vitality: 0/100 (tomb)" in r.output
     assert r.output.index("py2_syntax:a.py:3") < r.output.index("no_tests")
 
 
@@ -67,7 +67,7 @@ def test_should_stop_after_max_attempts(env, python_origin):
     for _ in range(3):
         runner.invoke(cli.app, ["attempt", "octo-oldlib", "-m", "nix"])
     r = runner.invoke(cli.app, ["should-stop", "octo-oldlib", "--max-attempts", "3"])
-    assert r.exit_code == 1 and "Versuche" in r.output
+    assert r.exit_code == 1 and "attempts" in r.output
     assert Journal(env).load("octo-oldlib").timeline[-1].kind == "stopped"
 
 
@@ -89,3 +89,12 @@ def test_attempts_counted_since_last_stop(env, python_origin):
     runner.invoke(cli.app, ["should-stop", "octo-oldlib", "--max-attempts", "3"])  # schreibt stopped
     r = runner.invoke(cli.app, ["should-stop", "octo-oldlib", "--max-attempts", "3"])
     assert r.exit_code == 0  # neue Nacht, neuer Zähler
+
+
+def test_install_shim_writes_cmd(env, tmp_path, monkeypatch):
+    monkeypatch.setenv("USERPROFILE", str(tmp_path / "user"))
+    r = runner.invoke(cli.app, ["install-shim"])
+    assert r.exit_code == 0, r.output
+    shim = env / "bin" / "poltergeist.cmd"
+    text = shim.read_text(encoding="utf-8")
+    assert "-m poltergeist" in text and "%*" in text

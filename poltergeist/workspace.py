@@ -61,15 +61,15 @@ def summon(url: str, home: Path) -> str:
     slug = slug_for(url)
     ws = Path(home) / "workspaces" / slug
     if ws.exists():
-        raise SummonError(f"'{slug}' ist schon beschworen.")
+        raise SummonError(f"'{slug}' is already summoned.")
     ws.parent.mkdir(parents=True, exist_ok=True)
     clone = subprocess.run(["git", "clone", "-q", "--depth", "1", url, str(ws)], capture_output=True, text=True, encoding="utf-8")
     if clone.returncode != 0:
         _rmtree(ws)
-        raise SummonError(f"Klonen fehlgeschlagen: {clone.stderr.strip()[-300:]}")
+        raise SummonError(f"Clone failed: {clone.stderr.strip()[-300:]}")
     if not _has_python(ws):
         _rmtree(ws)
-        raise SummonError("Kein Python-Code im Repo gefunden – Poltergeist spukt nur in Python-Repos.")
+        raise SummonError("No Python code found – Poltergeist only haunts Python repos.")
     _git(ws, "checkout", "-q", "-b", BRANCH)
     exclude = ws / ".git" / "info" / "exclude"
     exclude.parent.mkdir(parents=True, exist_ok=True)

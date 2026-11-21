@@ -61,6 +61,7 @@ def test_reject_when_worse_restores_tree(setup):
     assert (ws / "oldlib" / "__init__.py").read_text() == "def add(a, b):\n    return a + b\n"
     rec = Journal(home).load(slug)
     assert rec.timeline[-1].kind == "rejected"
+    assert rec.timeline[-1].message == "schlechter (rejected: score 35 < 50)"
     assert rec.ghosts[0].failures == 1
 
 

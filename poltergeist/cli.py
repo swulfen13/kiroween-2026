@@ -50,24 +50,24 @@ def summon(url: str) -> None:
     try:
         slug = summon_ws(url, h)
     except SummonError as e:
-        typer.echo(f"Fehler: {e}")
+        typer.echo(f"Error: {e}")
         raise typer.Exit(1)
     health, ghosts = run_seance(h / "workspaces" / slug)
     score = vitality(health)
     rec = RepoRecord(slug, url, _now(), ghosts=ghosts, best_score=score, best_tests_collected=health.tests_collected)
-    rec.timeline += [Event(_now(), "summoned", score, f"{url} beschworen"), Event(_now(), "seance", score, f"{len(ghosts)} Geister gefunden")]
+    rec.timeline += [Event(_now(), "summoned", score, f"Summoned {url}"), Event(_now(), "seance", score, f"Séance found {len(ghosts)} ghosts")]
     Journal(h).save(rec)
-    typer.echo(f"{slug} beschworen – Lebendigkeit {score}/100 ({state(score)}), {len(ghosts)} Geister.")
+    typer.echo(f"Summoned {slug} – vitality {score}/100 ({state(score)}), {len(ghosts)} ghosts.")
 
 
 @app.command()
 def seance(slug: str) -> None:
     """Zeigt den Séance-Bericht (Geister nach Schwere)."""
     rec = Journal(home()).load(slug)
-    typer.echo(f"# Séance: {slug}\n\nLebendigkeit: {rec.best_score}/100 ({state(rec.best_score)})\n")
+    typer.echo(f"# Séance: {slug}\n\nVitality: {rec.best_score}/100 ({state(rec.best_score)})\n")
     order = {"haunting": 0, "unbanishable": 1, "banished": 2}
     for g in sorted(rec.ghosts, key=lambda g: (order[g.status], -g.severity)):
-        typer.echo(f"- [{g.status}] (Schwere {g.severity}) `{g.id}`: {g.title}" + (f"\n  Beweis: {g.evidence[:500]}" if g.evidence else ""))
+        typer.echo(f"- [{g.status}] (severity {g.severity}) `{g.id}`: {g.title}" + (f"\n  Evidence: {g.evidence[:500]}" if g.evidence else ""))
 
 
 @app.command()
@@ -83,7 +83,7 @@ def status(slug: str | None = typer.Argument(None)) -> None:
     recs = Journal(home()).list() if slug is None else [Journal(home()).load(slug)]
     for r in recs:
         open_ = sum(g.status == "haunting" for g in r.ghosts)
-        typer.echo(f"{r.slug}\t{r.best_score}/100\t{state(r.best_score)}\t{open_} Geister offen")
+        typer.echo(f"{r.slug}\t{r.best_score}/100\t{state(r.best_score)}\t{open_} ghosts haunting")
 
 
 @app.command("should-stop")
@@ -99,17 +99,17 @@ def should_stop(slug: str, max_attempts: int = typer.Option(25, "--max-attempts"
     attempts = sum(e.kind in ATTEMPT_KINDS for e in since)
     reason = None
     if rec.best_score >= 100:
-        reason = "Lebendigkeit 100 – das Repo lebt."
+        reason = "Vitality 100 – the repo is alive."
     elif not any(g.status == "haunting" for g in rec.ghosts):
-        reason = "Keine vertreibbaren Geister mehr."
+        reason = "No banishable ghosts left."
     elif attempts >= max_attempts:
-        reason = f"{attempts} Versuche erreicht (Limit {max_attempts})."
+        reason = f"{attempts} attempts reached (limit {max_attempts})."
     if reason is None:
-        typer.echo(f"Weiter: {attempts}/{max_attempts} Versuche.")
+        typer.echo(f"Continue: {attempts}/{max_attempts} attempts.")
         return
     rec.timeline.append(Event(_now(), "stopped", rec.best_score, reason))
     j.save(rec)
-    typer.echo(f"Stopp: {reason}")
+    typer.echo(f"Stop: {reason}")
     raise typer.Exit(1)
 
 
@@ -119,4 +119,14 @@ def export_cmd(out: Path = typer.Option(..., "--out"), github_user: str | None =
     from .export import export
 
     export(home(), out, github_user)
-    typer.echo(f"Export nach {out} geschrieben.")
+    typer.echo(f"Exported to {out}.")
+
+
+@app.command("install-shim")
+def install_shim() -> None:
+    """Legt <POLTERGEIST_HOME>/bin/poltergeist.cmd an – fester Aufrufpfad für den Crew-Agenten."""
+    bin_dir = home() / "bin"
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    shim = bin_dir / "poltergeist.cmd"
+    shim.write_text(f'@echo off\r\n"{sys.executable}" -m poltergeist %*\r\n', encoding="utf-8")
+    typer.echo(f"Shim written: {shim}")

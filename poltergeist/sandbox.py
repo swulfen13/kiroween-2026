@@ -41,7 +41,7 @@ def docker_bin() -> str:
         return found
     if _WIN_DOCKER.exists():
         return str(_WIN_DOCKER)
-    raise RuntimeError("Docker nicht gefunden – läuft Docker Desktop?")
+    raise RuntimeError("Docker not found – is Docker Desktop running?")
 
 
 def docker_env() -> dict[str, str]:
@@ -71,7 +71,7 @@ def run(ws: Path, cmd: str, network: bool, timeout: int = DEFAULT_TIMEOUT) -> Ru
     except subprocess.TimeoutExpired as e:
         subprocess.run([docker_bin(), "kill", name], capture_output=True, env=docker_env())
         out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return RunResult(-1, out + f"\n[Poltergeist] Zeitlimit von {timeout}s überschritten – Container beendet.", True)
+        return RunResult(-1, out + f"\n[Poltergeist] Timed out after {timeout}s – container killed.", True)
 
 
 def install(ws: Path, timeout: int = DEFAULT_TIMEOUT) -> RunResult:

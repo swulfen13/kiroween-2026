@@ -50,7 +50,7 @@ def seance(ws: Path) -> tuple[Health, list[Ghost]]:
     installable = inst.exit_code == 0
     if not installable:
         tail = "\n".join(inst.output.strip().splitlines()[-40:])
-        ghosts.append(Ghost("install_fail", "install_fail", 3, "Projekt lässt sich nicht installieren", tail))
+        ghosts.append(Ghost("install_fail", "install_fail", 3, "Project cannot be installed", tail))
 
     sandbox.run(ws, ANALYSE, network=False)
     sandbox.run(ws, METADATA, network=True)
@@ -63,7 +63,7 @@ def seance(ws: Path) -> tuple[Health, list[Ghost]]:
     ghosts += parse_compileall(_read(ws, ".pg-compile.txt"))
     ghosts += parse_test_failures(junit)
     if installable and collected == 0:
-        ghosts.append(Ghost("no_tests", "no_tests", 1, "Keine Tests gefunden", ""))
+        ghosts.append(Ghost("no_tests", "no_tests", 1, "No tests found", ""))
     ghosts += vuln_ghosts + outdated_ghosts + parse_vulture(_read(ws, ".pg-vulture.txt"))
 
     health = Health(installable, collected, passed, total, outdated, len(vuln_ghosts))
