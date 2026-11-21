@@ -1,0 +1,51 @@
+import subprocess
+
+import pytest
+
+from poltergeist import sandbox
+from tests.conftest import make_origin
+
+pytestmark = pytest.mark.docker
+
+
+@pytest.fixture(scope="session", autouse=True)
+def image():
+    sandbox.build_image()
+
+
+def test_run_echo(tmp_path):
+    r = sandbox.run(tmp_path, "echo spuk", network=False)
+    assert r.exit_code == 0 and "spuk" in r.output and not r.timed_out
+
+
+def test_run_sees_workspace(tmp_path):
+    (tmp_path / "hallo.txt").write_text("boo")
+    r = sandbox.run(tmp_path, "cat hallo.txt", network=False)
+    assert r.output.strip() == "boo"
+
+
+def test_run_no_network(tmp_path):
+    r = sandbox.run(tmp_path, "python -c \"import urllib.request; urllib.request.urlopen('https://pypi.org', timeout=5)\"", network=False)
+    assert r.exit_code != 0
+
+
+def test_run_timeout_kills_container(tmp_path):
+    r = sandbox.run(tmp_path, "sleep 60", network=False, timeout=3)
+    assert r.timed_out
+    ps = subprocess.run([sandbox.docker_bin(), "ps", "-q", "--filter", "label=poltergeist"], capture_output=True, text=True).stdout
+    assert ps.strip() == ""
+
+
+def test_install_simple_package(tmp_path):
+    (tmp_path / "setup.py").write_text("from setuptools import setup\nsetup(name='mini', version='0.1', py_modules=['mini'])\n")
+    (tmp_path / "mini.py").write_text("X = 1\n")
+    r = sandbox.install(tmp_path)
+    assert r.exit_code == 0, r.output
+    check = sandbox.run(tmp_path, ".pg-venv/bin/python -c 'import mini, pytest; print(mini.X)'", network=False)
+    assert check.output.strip().endswith("1")
+
+
+def test_install_failure_reported(tmp_path):
+    (tmp_path / "requirements.txt").write_text("dieses-paket-gibt-es-garantiert-nicht==9.9.9\n")
+    r = sandbox.install(tmp_path)
+    assert r.exit_code != 0
