@@ -111,3 +111,12 @@ def should_stop(slug: str, max_attempts: int = typer.Option(25, "--max-attempts"
     j.save(rec)
     typer.echo(f"Stopp: {reason}")
     raise typer.Exit(1)
+
+
+@app.command("export")
+def export_cmd(out: Path = typer.Option(..., "--out"), github_user: str | None = typer.Option(None, "--github-user")) -> None:
+    """Exportiert echte Läufe als JSON für die Replay-Seite."""
+    from .export import export
+
+    export(home(), out, github_user)
+    typer.echo(f"Export nach {out} geschrieben.")
