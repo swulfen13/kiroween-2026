@@ -21,3 +21,5 @@ packages = ["poltergeist"]
 
 [tool.pytest.ini_options]
 markers = ["docker: braucht laufendes Docker"]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", ".venv", "node_modules"]

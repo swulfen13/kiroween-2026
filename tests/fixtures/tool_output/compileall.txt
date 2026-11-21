@@ -1,0 +1,6 @@
+﻿*** Error compiling 'oldlib\\__init__.py'...
+  File "oldlib\__init__.py", line 9
+    print "HEY " + text
+    ^^^^^^^^^^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+

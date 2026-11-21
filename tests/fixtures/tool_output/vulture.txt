@@ -1,0 +1,2 @@
+﻿oldlib\mathy.py:1: unused function 'mul' (60% confidence)
+oldlib\mathy.py:5: unused function 'legacy_div' (60% confidence)
