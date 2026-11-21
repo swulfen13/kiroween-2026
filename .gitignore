@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.superpowers/
+# .kiro/ wird bewusst NICHT ignoriert (Hackathon-Regel)

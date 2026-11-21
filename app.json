@@ -1,0 +1,14 @@
+{
+  "name": "poltergeist",
+  "version": "0.1.0",
+  "displayName": "Poltergeist",
+  "description": "Spukt nachts durch verlassene Python-Repos und belebt sie wieder – jede Änderung ein umkehrbarer Commit.",
+  "author": "Paul Friepes",
+  "agents": ["agents/poltergeist.json"],
+  "skills": ["skills/seance"],
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [{ "route": "/apps/poltergeist", "label": "Friedhof", "icon": "Ghost" }]
+  },
+  "permissions": { "api": ["/apps/poltergeist/api"], "events": ["notification"] }
+}

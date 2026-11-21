@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Tests bei Speichern",
+  "description": "Führt die schnellen Tests aus, wenn eine Datei im Paket poltergeist gespeichert wird.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["poltergeist/*.py"] },
+  "then": { "type": "askAgent", "prompt": "Führe `python -m pytest -q -m \"not docker\"` aus und fasse Fehlschläge kurz zusammen." }
+}
