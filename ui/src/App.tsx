@@ -60,7 +60,7 @@ export default function Poltergeist() {
     return (
       <>
         <PageHeader title={`${look.icon} ${detail.slug}`} subtitle={`${look.label} · vitality ${detail.best_score}/100 · ${commits} 👻 commits`} />
-        <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14 }}>
+        <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
           <div style={{ display: 'flex', gap: 8 }}>
             <Btn onClick={() => { setSelected(null); setDetail(null) }}>← Graveyard</Btn>
             <Btn primary onClick={() => haunt(detail.slug)}>Haunt now</Btn>
@@ -77,7 +77,7 @@ export default function Poltergeist() {
   return (
     <>
       <PageHeader title="Graveyard" subtitle="Poltergeist haunts abandoned Python repos at night and brings them back to life – every change a reversible commit." />
-      <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14 }}>
+      <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
         <Card>
           <CardTitle>Summon a repo</CardTitle>
           <div style={{ display: 'flex', gap: 8 }}>
