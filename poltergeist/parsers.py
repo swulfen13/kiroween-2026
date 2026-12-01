@@ -78,7 +78,7 @@ def parse_audit(text: str) -> list[Ghost]:
             continue
         ids = list(dict.fromkeys(v["id"] for v in dep["vulns"]))
         fixes = sorted({f for v in dep["vulns"] for f in v.get("fix_versions", [])})
-        evidence = ", ".join(ids) + (f" – behoben in: {', '.join(fixes)}" if fixes else "")
+        evidence = ", ".join(ids) + (f" – fixed in: {', '.join(fixes)}" if fixes else "")
         ghosts.append(Ghost(f"vuln:{_norm(dep['name'])}", "vuln", 3, f"{dep['name']} {dep['version']}: {len(ids)} known vulnerabilities", evidence))
     return ghosts
 
