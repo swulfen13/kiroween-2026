@@ -19,6 +19,7 @@ from .workspace import SummonError, _rmtree, summon as summon_ws
 
 app = typer.Typer(help="Poltergeist – belebt verlassene Python-Repos wieder.", no_args_is_help=True)
 ATTEMPT_KINDS = {"commit", "rejected", "no_change"}
+UNBANISHABLE_KINDS = {"no_tests"}  # der Agent schreibt keine Tests – das bleibt ein ehrlicher Hinweis
 
 
 def run_seance(ws: Path):
@@ -110,7 +111,7 @@ def should_stop(slug: str, max_attempts: int = typer.Option(25, "--max-attempts"
     reason = None
     if rec.best_score >= 100:
         reason = "Vitality 100 – the repo is alive."
-    elif not any(g.status == "haunting" for g in rec.ghosts):
+    elif not any(g.status == "haunting" and g.kind not in UNBANISHABLE_KINDS for g in rec.ghosts):
         reason = "No banishable ghosts left."
     elif attempts >= max_attempts:
         reason = f"{attempts} attempts reached (limit {max_attempts})."

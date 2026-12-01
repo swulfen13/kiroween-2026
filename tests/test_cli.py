@@ -111,3 +111,15 @@ def test_summon_without_docker_fails_cleanly(env, python_origin, monkeypatch):
     assert r.exit_code == 1 and "Docker is not running" in r.output
     assert not (env / "workspaces" / "octo-oldlib").exists()
     assert not (env / "journal" / "octo-oldlib.json").exists()
+
+
+def test_should_stop_ignores_no_tests_ghost(env, python_origin):
+    # „Keine Tests“ kann der Agent nicht austreiben (er schreibt keine Tests) – darf den Lauf nicht offen halten.
+    runner.invoke(cli.app, ["summon", python_origin])
+    j = Journal(env)
+    rec = j.load("octo-oldlib")
+    for g in rec.ghosts:
+        g.status = "banished" if g.kind != "no_tests" else "haunting"
+    j.save(rec)
+    r = runner.invoke(cli.app, ["should-stop", "octo-oldlib"])
+    assert r.exit_code == 1 and "No banishable ghosts" in r.output
