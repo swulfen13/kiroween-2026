@@ -9,7 +9,7 @@ import json, os, shutil, subprocess, sys, wave
 from pathlib import Path
 
 HERE = Path(__file__).parent
-CLIPS, VOICE, OUT = HERE / 'clips', HERE / 'voice', HERE / 'out'
+CLIPS, VOICE, OUT = HERE / 'clips', HERE.parent / 'docs' / 'voiceover', HERE / 'out'
 OUT.mkdir(exist_ok=True)
 FPS, W, H = 30, 1920, 1080
 FFMPEG = shutil.which('ffmpeg') or 'ffmpeg'

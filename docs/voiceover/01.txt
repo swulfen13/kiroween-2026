@@ -1,1 +1,1 @@
-This Python repo was dead for six years. Overnight, an agent brought it back to life. And every single fix is a commit I can undo.
+This Python library hasn't been touched since 2013. In under ten minutes, an agent brought it back to life. And every single fix is a commit I can undo.

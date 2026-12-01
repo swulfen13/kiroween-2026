@@ -1,1 +1,1 @@
-By morning, vitality went from [X] to [Y], in [Z] reversible commits. Every single step is public on GitHub, so you can check exactly what the ghost did.
+Three abandoned repos, one evening. oauth2lib went from sixty to eighty-eight vitality, in six reversible commits. omnihash from thirty-one to sixty-two, and juno from thirty-five to sixty. Thirteen fixes kept. And the one attempt that changed nothing was rolled back by the guard.

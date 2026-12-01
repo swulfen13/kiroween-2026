@@ -21,8 +21,10 @@ async function scene(name, fn) {
   if (WANT.length && !WANT.includes(name)) return
   const dir = join(OUT, '_tmp_' + name); if (existsSync(dir)) rmSync(dir, { recursive: true })
   const browser = await chromium.launch()
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3, recordVideo: { dir, size: { width: 1920, height: 1080 } }, colorScheme: 'dark', reducedMotion: 'no-preference' })
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, recordVideo: { dir, size: { width: 1920, height: 1080 } }, colorScheme: 'dark', reducedMotion: 'no-preference' })
   await ctx.addInitScript(CURSOR_JS)
+  // Dashboard-Seiten größer zeichnen (wie 1440er Fenster auf 1080p); Titel/Code sind schon für 1920 gebaut.
+  await ctx.addInitScript(`addEventListener('DOMContentLoaded',()=>{if(!/title|code/.test(location.pathname))document.getElementById('root').style.zoom='1.3333'})`)
   const page = await ctx.newPage()
   const t0 = Date.now(); console.log('▶', name)
   try { await fn(page) } catch (e) { console.error('  ✗', name, e.message) }
@@ -56,3 +58,9 @@ for (const s of slugs) await scene('detail-' + s, async p => {
 await scene('title', async p => { await p.goto(BASE + '/title.html'); await sleep(7000) })
 await scene('outro', async p => { await p.goto(BASE + '/title.html?mood=proud&say=' + encodeURIComponent('Pick a tombstone. I left the lights on.') + '&s=' + encodeURIComponent(process.env.PG_OUTRO || 'Resurrecting the code we left behind.')); await sleep(7000) })
 for (const f of (process.env.PG_CODE || '').split(',').filter(Boolean)) await scene('code-' + f, async p => { await p.goto(BASE + '/code.html?f=' + f); await sleep(6000) })
+for (const s of slugs) await scene('timeline-' + s, async p => {
+  await p.goto(BASE); await sleep(600); await p.locator(`text=${s}`).first().click(); await sleep(1200)
+  await p.locator('text=What happened in the night').first().evaluate(e => e.scrollIntoView({ block: 'start' }))
+  await p.mouse.wheel(0, -60); await sleep(2500)
+  await glide(p, 'li:has-text("rejected")').catch(() => {}); await sleep(5000)
+})

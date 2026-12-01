@@ -1,0 +1,97 @@
+[
+ {
+  "name": "Hook: oauth2lib lebt wieder",
+  "estimate": 11.3,
+  "clips": [
+   {
+    "file": "graveyard.webm",
+    "start": 1.0
+   }
+  ]
+ },
+ {
+  "name": "Vorstellung",
+  "estimate": 8.9,
+  "clips": [
+   {
+    "file": "title.webm"
+   }
+  ]
+ },
+ {
+  "name": "Beschwören und Séance",
+  "estimate": 17.8,
+  "clips": [
+   {
+    "file": "summon.webm",
+    "w": 1
+   },
+   {
+    "file": "detail-deprecatedcode-oauth2lib.webm",
+    "start": 1.0,
+    "w": 1.3
+   }
+  ]
+ },
+ {
+  "name": "Agent und Wächter",
+  "estimate": 19.2,
+  "clips": [
+   {
+    "file": "code-guard.webm",
+    "w": 1
+   },
+   {
+    "file": "timeline-breily-juno.webm",
+    "start": 0.8,
+    "w": 1
+   }
+  ]
+ },
+ {
+  "name": "Ergebnis",
+  "estimate": 20.6,
+  "clips": [
+   {
+    "file": "code-gitlog-deprecatedcode-oauth2lib.webm",
+    "w": 1
+   },
+   {
+    "file": "detail-miserlou-omnihash.webm",
+    "start": 1.0,
+    "w": 1
+   },
+   {
+    "file": "code-gitlog-breily-juno.webm",
+    "w": 1
+   }
+  ]
+ },
+ {
+  "name": "Gebaut mit Kiro",
+  "estimate": 17.5,
+  "clips": [
+   {
+    "file": "code-kiro-spec.webm"
+   },
+   {
+    "file": "code-kiro-steering.webm"
+   },
+   {
+    "file": "code-kiro-hook.webm"
+   },
+   {
+    "file": "code-crew-app.webm"
+   }
+  ]
+ },
+ {
+  "name": "Abschluss",
+  "estimate": 7.6,
+  "clips": [
+   {
+    "file": "outro.webm"
+   }
+  ]
+ }
+]
