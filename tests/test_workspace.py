@@ -94,3 +94,16 @@ def test_original_untouched(tmp_path, python_origin):
 def test_slug_from_github_url():
     assert ws_mod.slug_for("https://github.com/Octo-Org/Old_Lib.git") == "octo-org-old_lib"
     assert ws_mod.slug_for("https://github.com/octo/oldlib/") == "octo-oldlib"
+
+
+def test_build_leftovers_are_not_changes(tmp_path, python_origin):
+    # Installation/Tests im Container erzeugen Build-Reste – die gehören nie in einen 👻-Commit.
+    home = tmp_path / "home"
+    ws = home / "workspaces" / summon(python_origin, home)
+    (ws / "oldlib" / "__pycache__").mkdir()
+    (ws / "oldlib" / "__pycache__" / "x.cpython-312.pyc").write_bytes(b"\0")
+    (ws / "oldlib.egg-info").mkdir()
+    (ws / "oldlib.egg-info" / "PKG-INFO").write_text("x")
+    (ws / ".pytest_cache").mkdir()
+    (ws / ".pytest_cache" / "v").write_text("x")
+    assert has_changes(ws) is False

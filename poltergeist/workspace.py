@@ -15,7 +15,7 @@ from urllib.request import url2pathname
 
 BRANCH = "poltergeist/resurrection"
 AUTHOR = ["-c", "user.name=Poltergeist", "-c", "user.email=poltergeist@users.noreply.github.com"]
-EXCLUDES = [".pg-venv/", ".pg-*"]
+EXCLUDES = [".pg-venv/", ".pg-*", "__pycache__/", "*.pyc", "*.egg-info/", ".pytest_cache/", "build/"]
 SKIP_DIRS = {".git", ".pg-venv", "node_modules", ".venv", "venv"}
 
 
