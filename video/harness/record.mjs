@@ -1,5 +1,5 @@
 // Nimmt die Demo-Szenen aus der ECHTEN Dashboard-Komponente auf (Daten = exportierte echte Läufe).
-// Aufruf (im Ordner video/harness, Dev-Server läuft auf 5190): node ../record.mjs [szene ...]
+// Aufruf (im Ordner video/harness, Dev-Server läuft auf 5190): node record.mjs [szene ...]
 import { chromium } from 'playwright'
 import { mkdirSync, renameSync, existsSync, rmSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

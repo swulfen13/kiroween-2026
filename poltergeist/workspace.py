@@ -60,7 +60,7 @@ def _has_python(ws: Path) -> bool:
 def summon(url: str, home: Path) -> str:
     slug = slug_for(url)
     ws = Path(home) / "workspaces" / slug
-    if ws.exists():
+    if ws.exists() and any(ws.iterdir()):  # leerer Rest eines abgebrochenen Laufs darf wiederverwendet werden
         raise SummonError(f"'{slug}' is already summoned.")
     ws.parent.mkdir(parents=True, exist_ok=True)
     clone = subprocess.run(["git", "clone", "-q", "--depth", "1", url, str(ws)], capture_output=True, text=True, encoding="utf-8")

@@ -107,3 +107,11 @@ def test_build_leftovers_are_not_changes(tmp_path, python_origin):
     (ws / ".pytest_cache").mkdir()
     (ws / ".pytest_cache" / "v").write_text("x")
     assert has_changes(ws) is False
+
+
+def test_summon_reuses_empty_leftover_folder(tmp_path, python_origin):
+    # Ein abgebrochenes Beschwören kann einen leeren Ordner hinterlassen (unter Windows oft noch gesperrt).
+    slug = ws_mod.slug_for(python_origin)
+    (tmp_path / "workspaces" / slug).mkdir(parents=True)
+    assert summon(python_origin, tmp_path) == slug
+    assert (tmp_path / "workspaces" / slug / ".git").exists()
