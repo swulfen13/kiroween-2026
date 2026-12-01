@@ -1,0 +1,192 @@
+{
+  "slug": "miserlou-omnihash",
+  "url": "https://github.com/Miserlou/omnihash",
+  "created": "2026-12-01T20:00:29",
+  "ghosts": [
+    {
+      "id": "install_fail",
+      "kind": "install_fail",
+      "severity": 3,
+      "title": "Project cannot be installed",
+      "evidence": "error: subprocess-exited-with-error\n  \n  × Building wheel for pyblake2 (pyproject.toml) did not run successfully.\n  │ exit code: 1\n  ╰─> [14 lines of output]\n      …/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.\n      !!\n      \n              ********************************************************************************\n              Please consider removing the following classifiers in favor of a SPDX license expression:\n      \n              License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication\n      \n              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n              ********************************************************************************\n      \n      !!\n        self._finalize_license_expression()\n      error: [Errno 2] No such file or directory: 'gcc'\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n  ERROR: Failed building wheel for pyblake2\n  error: subprocess-exited-with-error\n  \n  × Building wheel for sha3 (pyproject.toml) did not run successfully.\n  │ exit code: 1\n  ╰─> [1 lines of output]\n      error: [Errno 2] No such file or directory: 'gcc'\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n  ERROR: Failed building wheel for sha3\nERROR: Failed to build installable wheels for some pyproject.toml based projects (pyblake2, sha3)",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test fails",
+      "evidence": "collection failure\nImportError while importing test module '/work/tests/test.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test.py:1: in <module>\n    from omnihash.omnihash import main\nomnihash/omnihash.py:13: in <module>\n    import pkg_resources\nE   ModuleNotFoundError: No module named 'pkg_resources'",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "outdated_dep:click",
+      "kind": "outdated_dep",
+      "severity": 1,
+      "title": "click 6.6 → 8.5.1",
+      "evidence": "",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "outdated_dep:colorama",
+      "kind": "outdated_dep",
+      "severity": 1,
+      "title": "colorama 0.3.7 → 0.4.6",
+      "evidence": "",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "outdated_dep:validators",
+      "kind": "outdated_dep",
+      "severity": 1,
+      "title": "validators 0.10.3 → 0.36.0",
+      "evidence": "",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_empty",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_empty fails",
+      "evidence": "^^^^^^^^\n\ntests/test.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.pg-venv/lib/python3.12/site-packages/click/testing.py:278: in invoke\n    cli.main(args=args or (),\n.pg-venv/lib/python3.12/site-packages/click/core.py:696: in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/core.py:889: in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/core.py:534: in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/decorators.py:17: in new_func\n    return f(get_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:177: in main\n    results.append([produce_hashes(bytechunks, digesters, match=m, use_json=j)])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:294: in produce_hashes\n    result = hashfunc(digester)\n             ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nd = <shake_128 _hashlib.HASHXOF object @ 0x732ffc83a970>\n\n>   digesters[aname] = (hashlib.new(algo), lambda d: d.hexdigest())\n                                                     ^^^^^^^^^^^^^\nE   TypeError: hexdigest() missing required argument 'length' (pos 1)\n\nomnihash/omnihash.py:256: TypeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_json",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_json fails",
+      "evidence": "*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>\nargs = ('correct horse battery staple', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihash",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihash fails",
+      "evidence": "et_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('hashme', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihash2",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihash2 fails",
+      "evidence": "et_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('hashme', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashcrc",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashcrc fails",
+      "evidence": "^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test.py:118: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.pg-venv/lib/python3.12/site-packages/click/testing.py:278: in invoke\n    cli.main(args=args or (),\n.pg-venv/lib/python3.12/site-packages/click/core.py:696: in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/core.py:889: in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/core.py:534: in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/click/decorators.py:17: in new_func\n    return f(get_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:188: in main\n    result = produce_hashes(bytechunks, digesters, match=m, use_json=j)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:294: in produce_hashes\n    result = hashfunc(digester)\n             ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nd = <shake_128 _hashlib.HASHXOF object @ 0x732ffc2491b0>\n\n>   digesters[aname] = (hashlib.new(algo), lambda d: d.hexdigest())\n                                                     ^^^^^^^^^^^^^\nE   TypeError: hexdigest() missing required argument 'length' (pos 1)\n\nomnihash/omnihash.py:256: TypeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashf",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashf fails",
+      "evidence": "f(get_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('Hi', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashfile",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashfile fails",
+      "evidence": "et_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('hashme', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashfile_conjecutive",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashfile_conjecutive fails",
+      "evidence": "t_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('LICENSE', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashfile_git",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashfile_git fails",
+      "evidence": "t_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('LICENSE', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.TOmnihash.test_omnihashfile_length",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.TOmnihash.test_omnihashfile_length fails",
+      "evidence": "et_current_context(), *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:186: in main\n    bytechunks = iterate_bytechunks(hashme, s, j, hash_many)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nomnihash/omnihash.py:207: in iterate_bytechunks\n    if not is_string and validators.url(hashme):\n                         ^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/decorator/__init__.py:340: in sync_fun\n    return caller(func, *(extras + args), **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:84: in wrapper\n    func, func_args_as_dict(func, args, kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nfunc = <function url at 0x732ffc58c2c0>, args = ('hashme', False), kwargs = {}\n\n    def func_args_as_dict(func, args, kwargs):\n        \"\"\"\n        Return given function's positional and key value arguments as an ordered\n        dictionary.\n        \"\"\"\n        arg_names = list(\n            OrderedDict.fromkeys(\n                itertools.chain(\n>                   inspect.getargspec(func)[0],\n                    ^^^^^^^^^^^^^^^^^^\n                    kwargs.keys()\n                )\n            )\n        )\nE       AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?\n\n.pg-venv/lib/python3.12/site-packages/validators/utils.py:46: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-01T20:00:29",
+      "kind": "summoned",
+      "score": 31,
+      "message": "Summoned https://github.com/Miserlou/omnihash",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T20:00:29",
+      "kind": "seance",
+      "score": 31,
+      "message": "Séance found 5 ghosts",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T20:02:23",
+      "kind": "commit",
+      "score": 56,
+      "message": "Banished install_fail: removed pyblake2 and sha3 (built into Python 3.6+ hashlib)",
+      "sha": "735f1abc13059cfcedfbdbe67b7ecece7a14e7d1",
+      "link": "https://github.com/swulfen13/miserlou-omnihash/commit/735f1abc13059cfcedfbdbe67b7ecece7a14e7d1"
+    },
+    {
+      "ts": "2026-12-01T20:04:14",
+      "kind": "commit",
+      "score": 56,
+      "message": "Banished test_fail: added setuptools for pkg_resources import",
+      "sha": "e6bc131af186980d8d5510ad00af8276bed5eaa3",
+      "link": "https://github.com/swulfen13/miserlou-omnihash/commit/e6bc131af186980d8d5510ad00af8276bed5eaa3"
+    },
+    {
+      "ts": "2026-12-01T20:06:10",
+      "kind": "commit",
+      "score": 58,
+      "message": "Banished test_fail: replaced pkg_resources with importlib.metadata",
+      "sha": "c59ef9ccf2de284d084e5a7c0f4d3a04db8c7b1b",
+      "link": "https://github.com/swulfen13/miserlou-omnihash/commit/c59ef9ccf2de284d084e5a7c0f4d3a04db8c7b1b"
+    },
+    {
+      "ts": "2026-12-01T20:07:33",
+      "kind": "commit",
+      "score": 62,
+      "message": "Banished test_fail + outdated_dep: fixed validators.url() API change, updated click/colorama/validators",
+      "sha": "70105354a92b1e95097ca7030061ddfd8ad1c88c",
+      "link": "https://github.com/swulfen13/miserlou-omnihash/commit/70105354a92b1e95097ca7030061ddfd8ad1c88c"
+    }
+  ],
+  "best_score": 62,
+  "best_tests_collected": 14
+}

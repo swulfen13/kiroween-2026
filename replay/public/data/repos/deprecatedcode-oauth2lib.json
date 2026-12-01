@@ -1,0 +1,208 @@
+{
+  "slug": "deprecatedcode-oauth2lib",
+  "url": "https://github.com/DeprecatedCode/oauth2lib",
+  "created": "2026-12-01T19:48:11",
+  "ghosts": [
+    {
+      "id": "test_fail:oauth2lib.tests.test_client",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_client fails",
+      "evidence": "collection failure\nImportError while importing test module '/work/oauth2lib/tests/test_client.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\noauth2lib/tests/test_client.py:3: in <module>\n    from oauth2lib.client import Client\noauth2lib/client.py:2: in <module>\n    from . import utils\noauth2lib/utils.py:3: in <module>\n    import urlparse\nE   ModuleNotFoundError: No module named 'urlparse'",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_integration",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_integration fails",
+      "evidence": "collection failure\nImportError while importing test module '/work/oauth2lib/tests/test_integration.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\noauth2lib/tests/test_integration.py:3: in <module>\n    from oauth2lib.provider import AuthorizationProvider\noauth2lib/provider.py:4: in <module>\n    from cStringIO import StringIO\nE   ModuleNotFoundError: No module named 'cStringIO'",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_provider",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_provider fails",
+      "evidence": "collection failure\nImportError while importing test module '/work/oauth2lib/tests/test_provider.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\noauth2lib/tests/test_provider.py:3: in <module>\n    from oauth2lib.provider import AuthorizationProvider\noauth2lib/provider.py:4: in <module>\n    from cStringIO import StringIO\nE   ModuleNotFoundError: No module named 'cStringIO'",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_utils",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_utils fails",
+      "evidence": "collection failure\nImportError while importing test module '/work/oauth2lib/tests/test_utils.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\noauth2lib/tests/test_utils.py:3: in <module>\n    from oauth2lib import utils\noauth2lib/utils.py:3: in <module>\n    import urlparse\nE   ModuleNotFoundError: No module named 'urlparse'",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:oauth2lib/provider.py:592",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused variable 'authorization'",
+      "evidence": "oauth2lib/provider.py:592",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_client.ClientTest.test_get_authorization_code_uri",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_client.ClientTest.test_get_authorization_code_uri fails",
+      "evidence": "AttributeError: 'ClientTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_client.ClientTest testMethod=test_get_authorization_code_uri>\n\n    def test_get_authorization_code_uri(self):\n        \"\"\"Test client generation of authorization code uri.\"\"\"\n        uri = self.client.get_authorization_code_uri(state=\"app.state\")\n    \n        # Check URI\n        self.assertTrue(uri.startswith('https://myapp.com/oauth2/auth?'))\n    \n        # Check params\n        params = utils.url_query_params(uri)\n>       self.assertEquals('code', params['response_type'])\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'ClientTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_client.py:26: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_utils.UtilsTest.test_build_url",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_utils.UtilsTest.test_build_url fails",
+      "evidence": "AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_utils.UtilsTest testMethod=test_build_url>\n\n    def test_build_url(self):\n        \"\"\"Test that build_url properly adds query parameters.\"\"\"\n        result = utils.build_url(self.base_url, {'b': 20})\n    \n        # Note param ordering and correct new value for b\n>       self.assertEquals(result, 'https://www.myapp.com/some/path;hello?a=10&c=30&b=20')\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_utils.py:34: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_utils.UtilsTest.test_random_ascii_string",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_utils.UtilsTest.test_random_ascii_string fails",
+      "evidence": "AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_utils.UtilsTest testMethod=test_random_ascii_string>\n\n    def test_random_ascii_string(self):\n        \"\"\"Test that random_ascii_string generates string of correct length.\"\"\"\n        code = utils.random_ascii_string(25)\n    \n>       self.assertEquals(25, len(code))\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_utils.py:15: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_utils.UtilsTest.test_url_dequery",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_utils.UtilsTest.test_url_dequery fails",
+      "evidence": "AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_utils.UtilsTest testMethod=test_url_dequery>\n\n    def test_url_dequery(self):\n        \"\"\"Test url dequery removes query portion of URL.\"\"\"\n        result = utils.url_dequery(self.base_url)\n    \n>       self.assertEquals(result, 'https://www.myapp.com/some/path;hello')\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_utils.py:27: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_utils.UtilsTest.test_url_query_params",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_utils.UtilsTest.test_url_query_params fails",
+      "evidence": "AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_utils.UtilsTest testMethod=test_url_query_params>\n\n    def test_url_query_params(self):\n        \"\"\"Test get query parameters dict.\"\"\"\n        result = utils.url_query_params(self.base_url)\n    \n>       self.assertEquals(result, {'c': '30', 'b': '2', 'a': '10'})\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'UtilsTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_utils.py:21: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_integration.IntegrationTest.test_get_authorization_code",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_integration.IntegrationTest.test_get_authorization_code fails",
+      "evidence": "AttributeError: 'IntegrationTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_integration.IntegrationTest testMethod=test_get_authorization_code>\n\n    def test_get_authorization_code(self):\n        \"\"\"Test client's auth code URI generation and provider's response.\"\"\"\n        uri = self.client.get_authorization_code_uri(scope='example')\n        response = self.provider.get_authorization_code_from_uri(uri)\n    \n        # Check status code\n>       self.assertEquals(302, response.status_code)\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'IntegrationTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_integration.py:88: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_integration.IntegrationTest.test_get_token_with_valid_authorization_code",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_integration.IntegrationTest.test_get_token_with_valid_authorization_code fails",
+      "evidence": "AttributeError: 'IntegrationTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_integration.IntegrationTest testMethod=test_get_token_with_valid_authorization_code>\n\n    def test_get_token_with_valid_authorization_code(self):\n        \"\"\"Test client's ability to get an access token from the provider.\"\"\"\n        data = self.client.get_token(code=MOCK_AUTHORIZATION_CODE,\n                                     scope='example')\n    \n>       self.assertEquals(40, len(data['access_token']))\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'IntegrationTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_integration.py:106: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_provider.AuthorizationProviderTest.test_get_authorization_code_invalid_response_type",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_provider.AuthorizationProviderTest.test_get_authorization_code_invalid_response_type fails",
+      "evidence": "AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_provider.AuthorizationProviderTest testMethod=test_get_authorization_code_invalid_response_type>\n\n    def test_get_authorization_code_invalid_response_type(self):\n    \n        response = self.provider.get_authorization_code('foo', 'client12345',\n                                               'https://example.com/oauth')\n    \n>       self.assertEquals(302, response.status_code)\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_provider.py:40: AttributeError",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_provider.AuthorizationProviderTest.test_make_json_error_response",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_provider.AuthorizationProviderTest.test_make_json_error_response fails",
+      "evidence": "AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_provider.AuthorizationProviderTest testMethod=test_make_json_error_response>\n\n    def test_make_json_error_response(self):\n    \n        response = self.provider._make_json_error_response('some_error')\n>       self.assertEquals(400, response.status_code)\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_provider.py:28: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:oauth2lib.tests.test_provider.AuthorizationProviderTest.test_make_redirect_error_response",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "oauth2lib.tests.test_provider.AuthorizationProviderTest.test_make_redirect_error_response fails",
+      "evidence": "AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\nself = <oauth2lib.tests.test_provider.AuthorizationProviderTest testMethod=test_make_redirect_error_response>\n\n    def test_make_redirect_error_response(self):\n    \n        response = self.provider._make_redirect_error_response(\n            'https://test.example.com/oauthredirect?param=1234',\n            'some_error')\n>       self.assertEquals(302, response.status_code)\n        ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'AuthorizationProviderTest' object has no attribute 'assertEquals'. Did you mean: 'assertEqual'?\n\noauth2lib/tests/test_provider.py:20: AttributeError",
+      "status": "banished",
+      "failures": 0
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-01T19:48:11",
+      "kind": "summoned",
+      "score": 60,
+      "message": "Summoned https://github.com/DeprecatedCode/oauth2lib",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T19:48:11",
+      "kind": "seance",
+      "score": 60,
+      "message": "Séance found 5 ghosts",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T19:49:47",
+      "kind": "commit",
+      "score": 60,
+      "message": "Port utils.py from Python 2 to 3: urlparse->urllib.parse, xrange->range, iteritems->items, remove string decode",
+      "sha": "e41e5acfb700f671f4104f581865e775e2448b17",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/e41e5acfb700f671f4104f581865e775e2448b17"
+    },
+    {
+      "ts": "2026-12-01T19:50:41",
+      "kind": "commit",
+      "score": 60,
+      "message": "Port provider.py from Python 2 to 3: cStringIO->io.StringIO",
+      "sha": "f50bdc902016ef4535b32a91cce3d7f1027ffcc2",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/f50bdc902016ef4535b32a91cce3d7f1027ffcc2"
+    },
+    {
+      "ts": "2026-12-01T19:51:49",
+      "kind": "commit",
+      "score": 72,
+      "message": "Replace deprecated assertEquals with assertEqual in test_utils.py",
+      "sha": "275deb555387f4986af9d36fa3e5d8bab5767245",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/275deb555387f4986af9d36fa3e5d8bab5767245"
+    },
+    {
+      "ts": "2026-12-01T19:52:44",
+      "kind": "commit",
+      "score": 76,
+      "message": "Replace deprecated assertEquals with assertEqual in test_client.py",
+      "sha": "15d75f82a74d24a89bcec00fa9dcd779e4ce1ae5",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/15d75f82a74d24a89bcec00fa9dcd779e4ce1ae5"
+    },
+    {
+      "ts": "2026-12-01T19:53:41",
+      "kind": "commit",
+      "score": 84,
+      "message": "Replace deprecated assertEquals with assertEqual in test_provider.py",
+      "sha": "56af78bbf6f2b10391c9c6d563fcbe167b8c266a",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/56af78bbf6f2b10391c9c6d563fcbe167b8c266a"
+    },
+    {
+      "ts": "2026-12-01T19:54:39",
+      "kind": "commit",
+      "score": 88,
+      "message": "Replace deprecated assertEquals with assertEqual in test_integration.py",
+      "sha": "1c9a393a21e4e59c4159950bd1d6aaba5c60c729",
+      "link": "https://github.com/swulfen13/deprecatedcode-oauth2lib/commit/1c9a393a21e4e59c4159950bd1d6aaba5c60c729"
+    }
+  ],
+  "best_score": 88,
+  "best_tests_collected": 10
+}

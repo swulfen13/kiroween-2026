@@ -1,0 +1,218 @@
+{
+  "slug": "breily-juno",
+  "url": "https://github.com/breily/juno",
+  "created": "2026-12-01T20:17:48",
+  "ghosts": [
+    {
+      "id": "install_fail",
+      "kind": "install_fail",
+      "severity": 3,
+      "title": "Project cannot be installed",
+      "evidence": "  \n  × Getting requirements to build editable did not run successfully.\n  │ exit code: 1\n  ╰─> [26 lines of output]\n      Traceback (most recent call last):\n        File \"/work/.pg-venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 389, in <module>\n          main()\n        File \"/work/.pg-venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 373, in main\n          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/work/.pg-venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 157, in get_requires_for_build_editable\n          return hook(config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^\n        File \"…/build_meta.py\", line 481, in get_requires_for_build_editable\n          return self.get_requires_for_build_wheel(config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"…/build_meta.py\", line 333, in get_requires_for_build_wheel\n          return self._get_build_requires(config_settings, requirements=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"…/build_meta.py\", line 301, in _get_build_requires\n          self.run_setup()\n        File \"…/build_meta.py\", line 520, in run_setup\n          super().run_setup(setup_script=setup_script)\n        File \"…/build_meta.py\", line 317, in run_setup\n          exec(code, locals())  # noqa: S102 # exec is intentional here\n          ^^^^^^^^^^^^^^^^^^^^\n        File \"<string>\", line 7\n          print ''\n          ^^^^^^^^\n      SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n× Getting requirements to build editable did not run successfully.\n│ exit code: 1\n╰─> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "py2_syntax:doc/build.py:8",
+      "kind": "py2_syntax",
+      "severity": 3,
+      "title": "Syntax error (likely Python 2) in doc/build.py:8",
+      "evidence": "print base\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?\n\n*** Error compiling './juno.py'...\n  File \"./juno.py\", line 182\n    if config('log'): print '%s request for %s...' %(method, request)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?\n\n*** Error compiling './setup.py'...\n  File \"./setup.py\", line 7\n    print ''\n    ^^^^^^^^\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test fails",
+      "evidence": "collection failure\n.pg-venv/lib/python3.12/site-packages/_pytest/python.py:528: in importtestmodule\n    mod = import_path(\n.pg-venv/lib/python3.12/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n.pg-venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module\n    exec(co, module.__dict__)\ntests/test.py:18: in <module>\n    import juno\nE     File \"/work/juno.py\", line 182\nE       if config('log'): print '%s request for %s...' %(method, request)\nE                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "py2_syntax:juno.py:762",
+      "kind": "py2_syntax",
+      "severity": 3,
+      "title": "Syntax error (likely Python 2) in juno.py:762",
+      "evidence": "print 'interrupted; exiting juno...'\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:5",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'sqlalchemy'",
+      "evidence": "setup.py:5",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:15",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'flup'",
+      "evidence": "setup.py:15",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:24",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'jinja2'",
+      "evidence": "setup.py:24",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:27",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'mako'",
+      "evidence": "setup.py:27",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:39",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'beaker'",
+      "evidence": "setup.py:39",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:setup.py:49",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'werkzeug'",
+      "evidence": "setup.py:49",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "dead_code:juno.py:7",
+      "kind": "dead_code",
+      "severity": 1,
+      "title": "Dead code: unused import 'urlparse'",
+      "evidence": "juno.py:7",
+      "status": "banished",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.ResponseTest.test200StatusCode",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.ResponseTest.test200StatusCode fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483cb80>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 1
+    },
+    {
+      "id": "test_fail:tests.test.ResponseTest.test404StatusCode",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.ResponseTest.test404StatusCode fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483cd60>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.ResponseTest.test500StatusCode",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.ResponseTest.test500StatusCode fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483ce00>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.ResponseTest.testDefaultContentType",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.ResponseTest.testDefaultContentType fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483cc20>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.ResponseTest.testSetContentType",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.ResponseTest.testSetContentType fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483d260>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.QueryStringTest.testQueryStringHeader",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.QueryStringTest.testQueryStringHeader fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483d620>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    },
+    {
+      "id": "test_fail:tests.test.QueryStringTest.testSameQueryStringKeys",
+      "kind": "test_fail",
+      "severity": 2,
+      "title": "tests.test.QueryStringTest.testSameQueryStringKeys fails",
+      "evidence": "tion Client.request.<locals>.start_response at 0x7d227483d6c0>\n\n    def application(environ, start_response):\n        # This may be temporary - I was getting weird errors where\n        # the `environ` was None.  Seems to have stopped, but I don't\n        # know why.  This message was to clarify what happened.\n        if environ is None:\n            print >>sys.stderr, 'Error: environ is None for some reason.'\n            print >>sys.stderr, 'Error: environ=%s' %environ\n            sys.exit()\n        # Ensure some variable exist (WSGI doesn't guarantee them)\n        if 'PATH_INFO' not in environ.keys() or not environ['PATH_INFO']:\n            environ['PATH_INFO'] = '/'\n        if 'QUERY_STRING' not in environ.keys():\n            environ['QUERY_STRING'] = ''\n        if 'CONTENT_LENGTH' not in environ.keys() or not environ['CONTENT_LENGTH']:\n            environ['CONTENT_LENGTH'] = '0'\n        # Standardize some header names\n        environ['DOCUMENT_URI'] = environ['PATH_INFO']\n        if environ['QUERY_STRING']:\n            environ['REQUEST_URI'] = environ['PATH_INFO']+'?'+environ['QUERY_STRING']\n        else:\n            environ['REQUEST_URI'] = environ['DOCUMENT_URI']\n        # Parse query string arguments\n>       environ['QUERY_DICT'] = cgi.parse_qs(environ['QUERY_STRING'],\n                                ^^^^^^^^^^^^\n                                             keep_blank_values=1)\nE       AttributeError: module 'cgi' has no attribute 'parse_qs'\n\njuno.py:697: AttributeError",
+      "status": "haunting",
+      "failures": 0
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-12-01T20:17:48",
+      "kind": "summoned",
+      "score": 35,
+      "message": "Summoned https://github.com/breily/juno",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T20:17:48",
+      "kind": "seance",
+      "score": 35,
+      "message": "Séance found 3 ghosts",
+      "sha": null
+    },
+    {
+      "ts": "2026-12-01T20:19:14",
+      "kind": "commit",
+      "score": 60,
+      "message": "Banished install_fail + py2_syntax: distutils to setuptools, Python 2 prints to Python 3",
+      "sha": "4f61b42a25d91c6f79ccd5ccceb113f692d925fd",
+      "link": "https://github.com/swulfen13/breily-juno/commit/4f61b42a25d91c6f79ccd5ccceb113f692d925fd"
+    },
+    {
+      "ts": "2026-12-01T20:25:30",
+      "kind": "commit",
+      "score": 60,
+      "message": "Banished py2_syntax: last Python 2 print in juno.py:762",
+      "sha": "ef962af03aa387c63f102a13c3f3f032529a4237",
+      "link": "https://github.com/swulfen13/breily-juno/commit/ef962af03aa387c63f102a13c3f3f032529a4237"
+    },
+    {
+      "ts": "2026-12-01T20:26:44",
+      "kind": "commit",
+      "score": 60,
+      "message": "Banished dead_code: removed unused urlparse import",
+      "sha": "3c40266313cd70366aebe6b839c0b0367425bd5a",
+      "link": "https://github.com/swulfen13/breily-juno/commit/3c40266313cd70366aebe6b839c0b0367425bd5a"
+    },
+    {
+      "ts": "2026-12-01T20:28:00",
+      "kind": "rejected",
+      "score": 60,
+      "message": "Banished test_fail: fixed remaining Python 2 print >> statements in juno.py (rejected: ghost still haunting, score unchanged)",
+      "sha": null
+    }
+  ],
+  "best_score": 60,
+  "best_tests_collected": 7
+}

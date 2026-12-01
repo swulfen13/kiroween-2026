@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "slug": "breily-juno",
+    "url": "https://github.com/breily/juno",
+    "score": 60,
+    "state": "ghost",
+    "ghosts_open": 11,
+    "commits": 3
+  },
+  {
+    "slug": "deprecatedcode-oauth2lib",
+    "url": "https://github.com/DeprecatedCode/oauth2lib",
+    "score": 88,
+    "state": "alive",
+    "ghosts_open": 4,
+    "commits": 6
+  },
+  {
+    "slug": "miserlou-omnihash",
+    "url": "https://github.com/Miserlou/omnihash",
+    "score": 62,
+    "state": "ghost",
+    "ghosts_open": 10,
+    "commits": 4
+  }
+]
