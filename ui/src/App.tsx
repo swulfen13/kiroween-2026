@@ -1,7 +1,9 @@
 import { useAppApi, useChatLauncher, useNotify } from '@kirocrew/app-sdk'
 import { Btn, Card, CardTitle, Input, PageHeader } from '@kirocrew/app-sdk/ui'
 import { useCallback, useEffect, useState } from 'react'
+import { GhostGuide } from './shared/GhostGuide'
 import { GhostList } from './shared/GhostList'
+import { errorMessage, graveyardMessage, repoMessage, type GuideMessage } from './shared/guide'
 import { STATE_LOOK } from './shared/theme'
 import { Timeline } from './shared/Timeline'
 import { Tombstone } from './shared/Tombstone'
@@ -20,15 +22,17 @@ export default function Poltergeist() {
   const [detail, setDetail] = useState<RepoDetail | null>(null)
   const [url, setUrl] = useState('')
   const [pending, setPending] = useState<string[]>([])
+  const [oops, setOops] = useState<GuideMessage | null>(null)
 
   const load = useCallback(async () => {
     try {
       const list = await api.get<RepoSummary[]>(`${API}/repos`)
       setRepos(list)
+      setOops(o => (o && o.text.includes('crystal ball') ? null : o))
       setPending(p => p.filter(s => !list.some(r => r.slug === s)))
       if (selected) setDetail(await api.get<RepoDetail>(`${API}/repos/${selected}`))
-    } catch (e) {
-      setRepos(r => r ?? [])
+    } catch (e: any) {
+      setOops(errorMessage(e?.status))
     }
   }, [api, selected])
 
@@ -43,11 +47,10 @@ export default function Poltergeist() {
       const res = await api.post<{ ok: boolean; slug: string }>(`${API}/repos`, { url: url.trim() })
       setPending(p => [...p, res.slug])
       setUrl('')
-      notify(`Summoning ${res.slug}… the first séance takes about two minutes.`, { type: 'info' })
+      setOops(null)
+      notify(`Summoning ${res.slug}…`, { type: 'info' })
     } catch (e: any) {
-      let msg = 'Could not summon this repo.'
-      try { msg = JSON.parse(e?.body ?? '{}').error ?? msg } catch { /* ignore */ }
-      notify(msg, { type: 'error' })
+      setOops(errorMessage(e?.status))
     }
   }
 
@@ -61,6 +64,7 @@ export default function Poltergeist() {
       <>
         <PageHeader title={`${look.icon} ${detail.slug}`} subtitle={`${look.label} · vitality ${detail.best_score}/100 · ${commits} 👻 commits`} />
         <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
+          <GhostGuide message={repoMessage({ score: detail.best_score, ghosts: detail.ghosts })} />
           <div style={{ display: 'flex', gap: 8 }}>
             <Btn onClick={() => { setSelected(null); setDetail(null) }}>← Graveyard</Btn>
             <Btn primary onClick={() => haunt(detail.slug)}>Haunt now</Btn>
@@ -78,6 +82,7 @@ export default function Poltergeist() {
     <>
       <PageHeader title="Graveyard" subtitle="Poltergeist haunts abandoned Python repos at night and brings them back to life – every change a reversible commit." />
       <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
+        <GhostGuide message={oops ?? graveyardMessage({ repos, pending })} />
         <Card>
           <CardTitle>Summon a repo</CardTitle>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -90,11 +95,7 @@ export default function Poltergeist() {
             Poltergeist only ever works on a copy. The original repo is never touched.
           </p>
         </Card>
-        {repos === null ? (
-          <p className="text-sm text-muted">Listening for ghosts…</p>
-        ) : repos.length === 0 && pending.length === 0 ? (
-          <Card><p className="text-sm text-muted">The graveyard is empty. Summon an abandoned Python repo above.</p></Card>
-        ) : (
+        {repos === null || (repos.length === 0 && pending.length === 0) ? null : (
           <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))' }}>
             {pending.map(s => (
               <div key={s} style={{ borderRadius: '48px 48px 10px 10px', padding: 22, border: '1px dashed #a78bfa66', opacity: 0.7 }}>
@@ -104,6 +105,9 @@ export default function Poltergeist() {
             {repos.map(r => <Tombstone key={r.slug} repo={r} onOpen={() => setSelected(r.slug)} />)}
           </div>
         )}
+        <p className="text-sm text-muted" style={{ opacity: 0.7 }}>
+          Built with Kiro: specs, steering and hooks in <code>/.kiro</code> · runs as a Kiro Crew app · agent powered by Kiro CLI
+        </p>
       </div>
     </>
   )
