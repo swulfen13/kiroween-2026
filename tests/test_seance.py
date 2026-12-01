@@ -56,3 +56,13 @@ def test_one_broken_test_module_does_not_hide_the_others(tmp_path):
     health, ghosts = seance(tmp_path)
     assert health.tests_collected == 3  # 2 echte Tests + 1 Modul, das nicht geladen werden kann
     assert health.tests_passed == 2
+
+
+def test_old_style_test_py_is_found(tmp_path):
+    # Viele alte Projekte legen ihre Tests in tests/test.py – pytest sucht standardmäßig nur test_*.py.
+    (tmp_path / "setup.py").write_text("from setuptools import setup\nsetup(name='mini', version='0.1', py_modules=['mini'])\n")
+    (tmp_path / "mini.py").write_text("def inc(x):\n    return x + 1\n")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test.py").write_text("import unittest\nfrom mini import inc\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        self.assertEqual(inc(1), 2)\n    def test_b(self):\n        self.assertEqual(inc(2), 3)\n")
+    health, ghosts = seance(tmp_path)
+    assert (health.tests_collected, health.tests_passed) == (2, 2)
