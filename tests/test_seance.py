@@ -43,3 +43,16 @@ def test_seance_no_tests_ghost(tmp_path):
     health, ghosts = seance(tmp_path)
     assert health.tests_collected == 0
     assert [g.id for g in ghosts] == ["no_tests"]
+
+
+def test_one_broken_test_module_does_not_hide_the_others(tmp_path):
+    # Ein Modul mit Python-2-Syntax darf pytest nicht abbrechen lassen:
+    # sonst sieht eine ehrliche Reparatur wie „weniger Tests“ aus und der Wächter verwirft sie.
+    (tmp_path / "setup.py").write_text("from setuptools import setup\nsetup(name='mini', version='0.1', py_modules=['mini'])\n")
+    (tmp_path / "mini.py").write_text("def inc(x):\n    return x + 1\n")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_ok.py").write_text("from mini import inc\n\ndef test_a():\n    assert inc(1) == 2\n\ndef test_b():\n    assert inc(2) == 3\n")
+    (tmp_path / "tests" / "test_broken.py").write_text("def test_c():\n    print 'old'\n")
+    health, ghosts = seance(tmp_path)
+    assert health.tests_collected == 3  # 2 echte Tests + 1 Modul, das nicht geladen werden kann
+    assert health.tests_passed == 2

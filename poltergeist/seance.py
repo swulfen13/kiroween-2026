@@ -20,7 +20,7 @@ OUTPUTS = [".pg-junit.xml", ".pg-vulture.txt", ".pg-compile.txt", ".pg-list.json
 ANALYSE = r"""
 rm -f .pg-junit.xml .pg-vulture.txt .pg-compile.txt
 if [ -x .pg-venv/bin/python ]; then
-  .pg-venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=.pg-junit.xml > /dev/null 2>&1
+  .pg-venv/bin/python -m pytest -q -p no:cacheprovider --continue-on-collection-errors --junitxml=.pg-junit.xml > /dev/null 2>&1
 fi
 /opt/tools/bin/vulture . --exclude .pg-venv --min-confidence 60 > .pg-vulture.txt 2>/dev/null
 /opt/tools/bin/python -m compileall -q -x '[/\\]\.pg-venv' . > .pg-compile.txt 2>&1
