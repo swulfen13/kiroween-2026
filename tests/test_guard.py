@@ -106,3 +106,21 @@ def test_new_ghosts_are_added(setup):
     attempt(slug, "neu", None, home, seance_fn=FakeSeance(Health(True, 4, 4, 1, 0, 1), [GHOST, neu]))
     ids = [g.id for g in Journal(home).load(slug).ghosts]
     assert ids == ["test_fail:test_add", "vuln:requests"]
+
+
+def test_equal_score_but_target_ghost_still_there_is_rejected(setup):
+    # „Banished X“ darf nicht committet werden, wenn X noch spukt und der Wert nicht steigt.
+    home, slug, ws = setup
+    _change(ws)
+    r = attempt(slug, "Banished test", "test_fail:test_add", home, seance_fn=FakeSeance(Health(True, 4, 2, 0, 0, 1), [GHOST]))
+    assert r.outcome == "rejected"
+    rec = Journal(home).load(slug)
+    assert "ghost still haunting" in rec.timeline[-1].message
+    assert rec.ghosts[0].failures == 1
+
+
+def test_equal_score_and_target_ghost_gone_is_committed(setup):
+    home, slug, ws = setup
+    _change(ws)
+    r = attempt(slug, "Banished test", "test_fail:test_add", home, seance_fn=FakeSeance(Health(True, 4, 2, 0, 0, 1), []))
+    assert r.outcome == "committed"

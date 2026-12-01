@@ -2,7 +2,8 @@
 
 Regeln (docs/design.md):
 - keine Änderung            -> no_change, kein Commit
-- Wert >= bester Wert UND gesammelte Tests >= bisheriges Maximum -> Commit "👻 <msg>"
+- Wert > bester Wert, oder gleicher Wert und der Ziel-Geist ist weg,
+  UND gesammelte Tests >= bisheriges Maximum -> Commit "👻 <msg>"
 - sonst                     -> Änderung verwerfen, Fehlversuch am Geist zählen
 - 3 Fehlversuche am selben Geist -> unbanishable
 """
@@ -64,7 +65,9 @@ def attempt(slug: str, message: str, ghost_id: str | None, home: Path, seance_fn
 
     health, found = seance_fn(ws)
     score = vitality(health)
-    if score >= rec.best_score and health.tests_collected >= rec.best_tests_collected:
+    target_still_haunts = ghost_id is not None and any(g.id == ghost_id for g in found)
+    progress = score > rec.best_score or (score == rec.best_score and not target_still_haunts)
+    if progress and health.tests_collected >= rec.best_tests_collected:
         sha = commit_all(ws, f"👻 {message}")
         rec.best_score = score
         rec.best_tests_collected = health.tests_collected
@@ -79,7 +82,12 @@ def attempt(slug: str, message: str, ghost_id: str | None, home: Path, seance_fn
             g.failures += 1
             if g.failures >= MAX_FAILURES:
                 g.status = "unbanishable"
-    reason = "fewer tests collected" if health.tests_collected < rec.best_tests_collected else f"score {score} < {rec.best_score}"
+    if health.tests_collected < rec.best_tests_collected:
+        reason = "fewer tests collected"
+    elif score < rec.best_score:
+        reason = f"score {score} < {rec.best_score}"
+    else:
+        reason = "ghost still haunting, score unchanged"
     rec.timeline.append(Event(_now(), "rejected", score, f"{message} (rejected: {reason})"))
     journal.save(rec)
     return AttemptResult("rejected", score, rec.best_score)
