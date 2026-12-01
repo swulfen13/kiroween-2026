@@ -1,0 +1,8 @@
+node_modules/
+dist/
+clips/
+out/
+voice/*.wav
+harness/public/data/
+*.jpg
+harness/shot.mjs
