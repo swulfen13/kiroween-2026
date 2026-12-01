@@ -1,0 +1,1 @@
+By morning, vitality went from [X] to [Y], in [Z] reversible commits. Every single step is public on GitHub, so you can check exactly what the ghost did.

@@ -1,0 +1,1 @@
+This Python repo was dead for six years. Overnight, an agent brought it back to life. And every single fix is a commit I can undo.

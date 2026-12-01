@@ -1,0 +1,1 @@
+I'm Paul, and this is Poltergeist: a Kiro Crew app that haunts abandoned Python repos at night, and resurrects them. Safely.

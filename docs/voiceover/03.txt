@@ -1,0 +1,1 @@
+I paste a GitHub link. Poltergeist clones a copy, never the original, and holds a séance in a locked-down Docker sandbox. It installs the project, runs the tests, and audits the dependencies. Out comes a vitality score, and a list of ghosts.

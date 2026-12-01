@@ -1,0 +1,1 @@
+It is built with Kiro from end to end. The spec I planned it with. Steering rules that every session follows. A hook that runs the tests on every save. And the app itself runs on Kiro Crew, with the agent powered by Kiro CLI.

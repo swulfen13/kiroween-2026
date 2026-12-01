@@ -1,0 +1,1 @@
+Then the agent goes to work, one ghost at a time. And here is the important part: the model does not decide what stays. A guard in code runs the séance again. The fix is kept only if the score holds, and no test disappeared. Anything else is rolled back, automatically.
