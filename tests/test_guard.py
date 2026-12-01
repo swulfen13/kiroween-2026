@@ -108,9 +108,17 @@ def test_new_ghosts_are_added(setup):
     assert ids == ["test_fail:test_add", "vuln:requests"]
 
 
+def _set_best(home, slug, score):
+    j = Journal(home)
+    rec = j.load(slug)
+    rec.best_score = score
+    j.save(rec)
+
+
 def test_equal_score_but_target_ghost_still_there_is_rejected(setup):
     # „Banished X“ darf nicht committet werden, wenn X noch spukt und der Wert nicht steigt.
     home, slug, ws = setup
+    _set_best(home, slug, 65)  # Health unten ergibt genau 65
     _change(ws)
     r = attempt(slug, "Banished test", "test_fail:test_add", home, seance_fn=FakeSeance(Health(True, 4, 2, 0, 0, 1), [GHOST]))
     assert r.outcome == "rejected"
@@ -121,6 +129,7 @@ def test_equal_score_but_target_ghost_still_there_is_rejected(setup):
 
 def test_equal_score_and_target_ghost_gone_is_committed(setup):
     home, slug, ws = setup
+    _set_best(home, slug, 65)
     _change(ws)
     r = attempt(slug, "Banished test", "test_fail:test_add", home, seance_fn=FakeSeance(Health(True, 4, 2, 0, 0, 1), []))
     assert r.outcome == "committed"
