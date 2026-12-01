@@ -19,12 +19,15 @@ const MOUTH: Record<Mood, JSX.Element> = {
 export function GhostGuide({ message }: { message: GuideMessage }) {
   return (
     <div role='status' aria-live='polite' style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-      <style>{'@keyframes pg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'}</style>
-      <svg width='64' height='64' viewBox='0 0 64 64' aria-hidden='true' style={{ flex: 'none', animation: 'pg-float 3.2s ease-in-out infinite' }}>
+      <style>{'@keyframes pg-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}@keyframes pg-shadow{0%,100%{transform:scaleX(1);opacity:.45}50%{transform:scaleX(.7);opacity:.2}}@media (prefers-reduced-motion:reduce){.pg-float,.pg-shadow{animation:none!important}}'}</style>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 'none' }}>
+      <svg className='pg-float' width='64' height='64' viewBox='0 0 64 64' aria-hidden='true' style={{ animation: 'pg-float 3.2s ease-in-out infinite', transformOrigin: '50% 70%' }}>
         <path d='M10 30 a22 22 0 0 1 44 0 v22 q-5.5 6 -11 0 q-5.5 -6 -11 0 q-5.5 6 -11 0 q-5.5 -6 -11 0 z' fill='#ece8ff' />
         {EYES[message.mood]}
         {MOUTH[message.mood]}
       </svg>
+      <span className='pg-shadow' aria-hidden='true' style={{ display: 'block', width: 38, height: 6, marginTop: 2, borderRadius: '50%', background: '#a78bfa', filter: 'blur(3px)', animation: 'pg-shadow 3.2s ease-in-out infinite' }} />
+      </div>
       <div style={{
         position: 'relative', padding: '10px 14px', borderRadius: 14, fontSize: 14, lineHeight: 1.45,
         background: 'rgba(167,139,250,0.12)', border: '1px solid rgba(167,139,250,0.45)', color: 'inherit', maxWidth: 620,
