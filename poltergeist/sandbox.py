@@ -28,6 +28,13 @@ exit $rc
 """
 
 
+class SandboxUnavailable(RuntimeError):
+    """Docker läuft nicht – dann gibt es kein Séance-Ergebnis, statt eines falschen Geists."""
+
+
+_DOCKER_DOWN = ("failed to connect to the docker api", "cannot connect to the docker daemon", "error during connect")
+
+
 @dataclass
 class RunResult:
     exit_code: int
@@ -41,7 +48,7 @@ def docker_bin() -> str:
         return found
     if _WIN_DOCKER.exists():
         return str(_WIN_DOCKER)
-    raise RuntimeError("Docker not found – is Docker Desktop running?")
+    raise SandboxUnavailable("Docker not found – is Docker Desktop installed?")
 
 
 def docker_env() -> dict[str, str]:
@@ -67,7 +74,10 @@ def run(ws: Path, cmd: str, network: bool, timeout: int = DEFAULT_TIMEOUT) -> Ru
     args += ["-v", f"{Path(ws).resolve()}:/work", "-w", "/work", IMAGE, "sh", "-c", cmd]
     try:
         p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=docker_env())
-        return RunResult(p.returncode, (p.stdout or "") + (p.stderr or ""))
+        out = (p.stdout or "") + (p.stderr or "")
+        if p.returncode != 0 and any(m in out.lower() for m in _DOCKER_DOWN):
+            raise SandboxUnavailable("Docker is not running – start Docker Desktop and try again.")
+        return RunResult(p.returncode, out)
     except subprocess.TimeoutExpired as e:
         subprocess.run([docker_bin(), "kill", name], capture_output=True, env=docker_env())
         out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")

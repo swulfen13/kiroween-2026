@@ -66,3 +66,15 @@ def test_install_leaves_no_undeletable_symlink(tmp_path):
     (tmp_path / "mini.py").write_text("X = 1\n")
     assert sandbox.install(tmp_path).exit_code == 0
     assert not (tmp_path / ".pg-venv" / "lib64").exists() and not (tmp_path / ".pg-venv" / "lib64").is_symlink()
+
+
+def test_unreachable_docker_raises_instead_of_fake_ghost(tmp_path, monkeypatch):
+    # Ohne laufendes Docker darf keine Séance einen falschen „install_fail“-Geist melden.
+    import subprocess as sp
+
+    def fake_run(args, **kw):
+        return sp.CompletedProcess(args, 1, "", "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine")
+
+    monkeypatch.setattr(sandbox.subprocess, "run", fake_run)
+    with pytest.raises(sandbox.SandboxUnavailable):
+        sandbox.run(tmp_path, "echo hi", network=False)

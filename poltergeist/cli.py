@@ -14,7 +14,8 @@ from . import guard
 from .journal import Journal
 from .models import Event, RepoRecord
 from .vitality import state, vitality
-from .workspace import SummonError, summon as summon_ws
+from .sandbox import SandboxUnavailable
+from .workspace import SummonError, _rmtree, summon as summon_ws
 
 app = typer.Typer(help="Poltergeist – belebt verlassene Python-Repos wieder.", no_args_is_help=True)
 ATTEMPT_KINDS = {"commit", "rejected", "no_change"}
@@ -52,7 +53,12 @@ def summon(url: str) -> None:
     except SummonError as e:
         typer.echo(f"Error: {e}")
         raise typer.Exit(1)
-    health, ghosts = run_seance(h / "workspaces" / slug)
+    try:
+        health, ghosts = run_seance(h / "workspaces" / slug)
+    except SandboxUnavailable as e:
+        _rmtree(h / "workspaces" / slug)
+        typer.echo(f"Error: {e}")
+        raise typer.Exit(1)
     score = vitality(health)
     rec = RepoRecord(slug, url, _now(), ghosts=ghosts, best_score=score, best_tests_collected=health.tests_collected)
     rec.timeline += [Event(_now(), "summoned", score, f"Summoned {url}"), Event(_now(), "seance", score, f"Séance found {len(ghosts)} ghosts")]
@@ -73,7 +79,11 @@ def seance(slug: str) -> None:
 @app.command()
 def attempt(slug: str, message: str = typer.Option(..., "-m", "--message"), ghost: str | None = typer.Option(None, "--ghost")) -> None:
     """Prüft die aktuelle Änderung: Commit oder Verwerfen entscheidet der Wächter."""
-    r = guard.attempt(slug, message, ghost, home(), seance_fn=run_seance)
+    try:
+        r = guard.attempt(slug, message, ghost, home(), seance_fn=run_seance)
+    except SandboxUnavailable as e:
+        typer.echo(json.dumps({"outcome": "error", "error": str(e)}, ensure_ascii=False))
+        raise typer.Exit(1)
     typer.echo(json.dumps(asdict(r), ensure_ascii=False))
 
 

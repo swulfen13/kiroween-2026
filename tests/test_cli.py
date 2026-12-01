@@ -98,3 +98,16 @@ def test_install_shim_writes_cmd(env, tmp_path, monkeypatch):
     shim = env / "bin" / "poltergeist.cmd"
     text = shim.read_text(encoding="utf-8")
     assert "-m poltergeist" in text and "%*" in text
+
+
+def test_summon_without_docker_fails_cleanly(env, python_origin, monkeypatch):
+    from poltergeist.sandbox import SandboxUnavailable
+
+    def boom(ws):
+        raise SandboxUnavailable("Docker is not running – start Docker Desktop and try again.")
+
+    monkeypatch.setattr(cli, "run_seance", boom)
+    r = runner.invoke(cli.app, ["summon", python_origin])
+    assert r.exit_code == 1 and "Docker is not running" in r.output
+    assert not (env / "workspaces" / "octo-oldlib").exists()
+    assert not (env / "journal" / "octo-oldlib.json").exists()
