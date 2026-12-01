@@ -37,6 +37,9 @@ export function repoMessage(r: { score: number; ghosts: { kind: string; severity
   if (r.score < 30) {
     return { mood: 'mischief', text: `Barely a skeleton (vitality ${r.score}). Press Haunt now and I'll start with the ${next} ghost.` }
   }
+  if (r.score >= 80) {
+    return { mood: 'proud', text: `Alive again (${r.score}/100). ${plural(open.length, 'ghost')} still lurking – the ${next} one is next on my list.` }
+  }
   return { mood: 'mischief', text: `Half alive (${r.score}/100). ${plural(open.length, 'ghost')} left – the ${next} one is next on my list.` }
 }
 

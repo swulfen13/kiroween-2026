@@ -47,6 +47,12 @@ describe('repoMessage', () => {
     const m = repoMessage({ score: 60, ghosts: [g('test_fail', 2, 'unbanishable')] })
     expect(m.text).toContain('stuck')
   })
+  it('alive with ghosts left does not call itself half alive', () => {
+    const m = repoMessage({ score: 88, ghosts: [g('outdated_dep', 1)] })
+    expect(m.text).not.toContain('Half alive')
+    expect(m.text).toContain('88')
+    expect(m.text).toContain('outdated')
+  })
 })
 
 describe('errorMessage', () => {
